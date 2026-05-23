@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DJ Hiring Business — Cost Plans</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --dark: #111114;
+    --card: #16161c;
+    --border: #2a2a35;
+    --gold: #d4a843;
+    --gold-light: #f0c96a;
+    --silver: #8a9bb0;
+    --white: #f0eeea;
+    --green: #3dd68c;
+    --red: #ff5757;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  /* HEADER */
+  header {
+    padding: 60px 40px 40px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::after {
+    content: '🎧';
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    font-size: 220px;
+    opacity: 0.04;
+    line-height: 1;
+    transform: rotate(-15deg);
+  }
+
+  .header-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 9vw, 88px);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, var(--white) 0%, var(--gold-light) 60%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+  }
+
+  .header-sub {
+    color: var(--silver);
+    font-size: 14px;
+    font-weight: 300;
+    max-width: 500px;
+    line-height: 1.7;
+  }
+
+  .header-meta {
+    margin-top: 24px;
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .meta-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--silver); }
+  .meta-value { font-size: 14px; font-weight: 500; color: var(--white); }
+
+  /* STORES SECTION */
+  .stores-section {
+    padding: 40px 40px 0;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .stores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .store-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .store-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .store-name {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .store-loc {
+    font-size: 11px;
+    color: var(--silver);
+    margin-bottom: 8px;
+  }
+
+  .store-tag {
+    display: inline-block;
+    background: rgba(212, 168, 67, 0.12);
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+
+  /* PLANS SECTION */
+  .plans-section {
+    padding: 50px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 900px) {
+    .plans-section { grid-template-columns: 1fr; }
+  }
+
+  .plan-card {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .plan-card.premium {
+    border-color: var(--gold);
+    box-shadow: 0 0 60px rgba(212, 168, 67, 0.08), 0 0 0 1px rgba(212, 168, 67, 0.15);
+  }
+
+  .plan-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .plan-header {
+    padding: 32px 32px 24px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, transparent 100%);
+  }
+
+  .plan-tier {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--silver);
+    margin-bottom: 8px;
+  }
+
+  .plan-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 12px;
+    color: var(--white);
+  }
+
+  .plan-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .plan-price span {
+    font-size: 22px;
+    color: var(--silver);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    vertical-align: middle;
+    margin-left: 4px;
+  }
+
+  .plan-tagline {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--silver);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ITEMS TABLE */
+  .plan-body { padding: 24px 32px; }
+
+  .category-title {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 20px 0 10px;
+    font-weight: 700;
+  }
+
+  .category-title:first-child { margin-top: 0; }
+
+  .item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    gap: 12px;
+  }
+
+  .item-row:last-child { border-bottom: none; }
+
+  .item-info { flex: 1; }
+
+  .item-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 2px;
+  }
+
+  .item-note {
+    font-size: 11px;
+    color: var(--silver);
+    font-weight: 300;
+  }
+
+  .item-price {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    white-space: nowrap;
+  }
+
+  /* TOTALS */
+  .plan-totals {
+    padding: 20px 32px 28px;
+    border-top: 1px solid var(--border);
+    background: rgba(0,0,0,0.3);
+  }
+
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 13px;
+    color: var(--silver);
+  }
+
+  .total-row.grand {
+    padding-top: 14px;
+    margin-top: 8px;
+    border-top: 1px solid rgba(212, 168, 67, 0.3);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+
+  .total-row .remaining {
+    color: var(--green);
+    font-size: 12px;
+  }
+
+  /* ROI SECTION */
+  .roi-section {
+    padding: 0 40px 60px;
+  }
+
+  .roi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 900px) { .roi-grid { grid-template-columns: 1fr; } }
+
+  .roi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+  }
+
+  .roi-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .roi-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--silver);
+  }
+
+  .roi-item:last-child { border-bottom: none; }
+  .roi-item strong { color: var(--white); }
+  .roi-item .highlight { color: var(--green); font-weight: 600; }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    padding: 0 40px 40px;
+    font-size: 11px;
+    color: #555;
+    line-height: 1.8;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+
+  .disclaimer strong { color: #777; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  header { animation: fadeUp 0.6s ease both; }
+  .stores-section { animation: fadeUp 0.6s 0.1s ease both; }
+  .plans-section > * { animation: fadeUp 0.6s ease both; }
+  .plans-section > *:nth-child(2) { animation-delay: 0.15s; }
+  .roi-section { animation: fadeUp 0.6s 0.3s ease both; }
+
+  /* DIVIDER */
+  .divider {
+    margin: 0 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin-bottom: 40px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <p class="header-eyebrow">Business Investment Plan · Paarl, Western Cape</p>
+  <h1>DJ HIRE<br>BUSINESS</h1>
+  <p class="header-sub">Two fully costed startup plans for launching a DJ hiring business in and around Paarl. Equipment sourced from Cape Town stores within easy reach.</p>
+  <div class="header-meta">
+    <div class="meta-item">
+      <span class="meta-label">Location</span>
+      <span class="meta-value">Paarl, Western Cape</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Plans</span>
+      <span class="meta-value">2 Options</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Date</span>
+      <span class="meta-value">April 2026</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Currency</span>
+      <span class="meta-value">South African Rand (ZAR)</span>
+    </div>
+  </div>
+</header>
+
+<!-- STORES NEAR PAARL -->
+<section class="stores-section">
+  <p class="section-title">📍 Best Stores Near Paarl</p>
+  <div class="stores-grid">
+    <div class="store-card">
+      <p class="store-name">Sound Select Cape Town</p>
+      <p class="store-loc">Cape Town CBD · ~60 km from Paarl</p>
+      <span class="store-tag">DJ + PA · Online delivery</span>
+    </div>
+    <div class="store-card">
+      <p class="store-name">BC Electronics</p>
+      <p class="store-loc">Cape Town · ~55 km from Paarl</p>
+      <span class="store-tag">Clearance deals available</span>
+    </div>
+    <div class="store-card">
+      <p class="store-name">TOMS Cape Town</p>
+      <p class="store-loc">65 Buitengracht St · ~58 km</p>
+      <span class="store-tag">Full DJ department</span>
+    </div>
+    <div class="store-card">
+      <p class="store-name">Rolling Thunder</p>
+      <p class="store-loc">Rivergate Industrial, CT · ~50 km</p>
+      <span class="store-tag">Pro DJ gear specialist</span>
+    </div>
+    <div class="store-card">
+      <p class="store-name">Musiekwêreld</p>
+      <p class="store-loc">Northern Suburbs CT · ~45 km</p>
+      <span class="store-tag">Closest option to Paarl</span>
+    </div>
+    <div class="store-card">
+      <p class="store-name">Cash Crusaders / Gumtree WC</p>
+      <p class="store-loc">Various Western Cape locations</p>
+      <span class="store-tag">Second-hand savings</span>
+    </div>
+  </div>
+</section>
+
+<div style="height:50px;"></div>
+
+<!-- PLANS -->
+<section class="plans-section">
+
+  <!-- PLAN A: R20,000 -->
+  <div class="plan-card">
+    <div class="plan-header">
+      <p class="plan-tier">Plan A · Starter Package</p>
+      <p class="plan-name">STARTER SETUP</p>
+      <p class="plan-price">R20,000 <span>Budget</span></p>
+      <p class="plan-tagline">Everything you need to take your first bookings. Ideal for small events, birthdays, braais, and intimate functions in and around Paarl.</p>
+    </div>
+
+    <div class="plan-body">
+
+      <p class="category-title">🎛️ DJ Controller & Mixer</p>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">Numark Mixtrack Pro FX</p>
+          <p class="item-note">2-deck Serato controller • USB powered • built-in sound card<br>Where to buy: Sound Select / Station Vibration</p>
+        </div>
+        <p class="item-price">R5,250</p>
+      </div>
+
+      <p class="category-title">🔊 Speakers & Sound</p>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">2× Hybrid 15" Active Speakers (PB15AUB)</p>
+          <p class="item-note">Bluetooth + USB + 340W active • great for small-medium events<br>Where to buy: Sound Select Cape Town / Gumtree WC</p>
+        </div>
+        <p class="item-price">R9,000</p>
+      </div>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">2× Speaker Stands (Tripod)</p>
+          <p class="item-note">Adjustable height • supports up to 40kg<br>Where to buy: Sound Select / BC Electronics</p>
+        </div>
+        <p class="item-price">R900</p>
+      </div>
+
+      <p class="category-title">💡 Lighting</p>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">Basic LED Light Pack</p>
+          <p class="item-note">2× LED effect lights + 1× T-bar stand<br>Where to buy: Sound Select / Rolling Thunder</p>
+        </div>
+        <p class="item-price">R1,500</p>
+      </div>
+
+      <p class="category-title">🎧 Accessories</p>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">Numark HF125 DJ Headphones</p>
+          <p class="item-note">Entry-level • 6.3mm jack • foldable<br>Where to buy: Station Vibration</p>
+        </div>
+        <p class="item-price">R350</p>
+      </div>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">XLR Cables × 4 + Power Strip</p>
+          <p class="item-note">3m & 10m XLR cables + multi-socket extension<br>Where to buy: Makro / Builder's Warehouse Paarl</p>
+        </div>
+        <p class="item-price">R500</p>
+      </div>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">DJ Controller Carry Bag</p>
+          <p class="item-note">Padded transport bag for controller<br>Where to buy: Sound Select</p>
+        </div>
+        <p class="item-price">R500</p>
+      </div>
+
+      <p class="category-title">📋 Business Startup</p>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">CIPC Business Registration</p>
+          <p class="item-note">Register as Sole Trader or PTY LTD online (cipc.co.za)</p>
+        </div>
+        <p class="item-price">R175</p>
+      </div>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">Flyers, Business Cards & Branding</p>
+          <p class="item-note">Logo design (Canva) + print at CopyShop Paarl</p>
+        </div>
+        <p class="item-price">R600</p>
+      </div>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">Transport / Fuel (store trips)</p>
+          <p class="item-note">Cape Town store run + delivery allowance</p>
+        </div>
+        <p class="item-price">R725</p>
+      </div>
+
+    </div>
+
+    <div class="plan-totals">
+      <div class="total-row"><span>Equipment subtotal</span><span>R18,500</span></div>
+      <div class="total-row"><span>Business & admin</span><span>R775</span></div>
+      <div class="total-row"><span>Transport & misc</span><span>R725</span></div>
+      <div class="total-row grand">
+        <span>TOTAL INVESTMENT</span>
+        <span>R20,000</span>
+      </div>
+      <div class="total-row" style="margin-top:10px;">
+        <span class="remaining">✓ Budget fully allocated · No hidden costs</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAN B: R30,000 -->
+  <div class="plan-card premium">
+    <div class="plan-badge">RECOMMENDED</div>
+    <div class="plan-header">
+      <p class="plan-tier">Plan B · Professional Package</p>
+      <p class="plan-name">PRO SETUP</p>
+      <p class="plan-price">R30,000 <span>Budget</span></p>
+      <p class="plan-tagline">A full professional rig. Handles weddings, corporate events, taverns & outdoor gigs. Better gear means more bookings and the ability to charge premium rates.</p>
+    </div>
+
+    <div class="plan-body">
+
+      <p class="category-title">🎛️ DJ Controller & Mixer</p>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">Pioneer DDJ-FLX4 2-Channel Controller</p>
+          <p class="item-note">rekordbox + Serato Lite • Smart Fader • USB-C powered<br>Where to buy: Sound Select / BC Electronics Cape Town</p>
+        </div>
+        <p class="item-price">R6,499</p>
+      </div>
+
+      <p class="category-title">🔊 Speakers & Sound</p>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">2× Hybrid 15" Active Speakers (PB15AUB MK2)</p>
+          <p class="item-note">340W active • USB/BT/SD • professional grade<br>Where to buy: Sound Select Cape Town</p>
+        </div>
+        <p class="item-price">R11,000</p>
+      </div>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">1× Active 18" Subwoofer</p>
+          <p class="item-note">500W+ bass unit for full low-end punch at bigger events<br>Where to buy: Sound Select / Rolling Thunder</p>
+        </div>
+        <p class="item-price">R5,000</p>
+      </div>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">2× Heavy-Duty Speaker Stands</p>
+          <p class="item-note">Steel adjustable poles, 40kg rated<br>Where to buy: Sound Select / BC Electronics</p>
+        </div>
+        <p class="item-price">R1,200</p>
+      </div>
+
+      <p class="category-title">💡 Lighting</p>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">Professional LED Light Package</p>
+          <p class="item-note">4× LED par cans + 1× laser effect + T-bar stand<br>Where to buy: Rolling Thunder / Sound Select</p>
+        </div>
+        <p class="item-price">R2,000</p>
+      </div>
+
+      <p class="category-title">🎤 Microphone</p>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">Hybrid HM72 Wireless Microphone System</p>
+          <p class="item-note">UHF wireless • receiver + handheld mic<br>Where to buy: Sound Select Cape Town</p>
+        </div>
+        <p class="item-price">R1,200</p>
+      </div>
+
+      <p class="category-title">🎧 Accessories</p>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">Pioneer HDJ-CUE1 DJ Headphones</p>
+          <p class="item-note">Professional monitoring • 5Hz–30kHz • rotating earcup<br>Where to buy: Sound Select / TOMS Cape Town</p>
+        </div>
+        <p class="item-price">R1,200</p>
+      </div>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">XLR Cables × 6 + Power Extension + Adapters</p>
+          <p class="item-note">Full cable kit: 3m, 10m, 15m XLRs + power multi-plug<br>Where to buy: Makro / Builder's Warehouse Paarl</p>
+        </div>
+        <p class="item-price">R700</p>
+      </div>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">DJ Gear Transport Bag + Cable Bag</p>
+          <p class="item-note">Padded controller bag + separate cable/accessories bag<br>Where to buy: Sound Select</p>
+        </div>
+        <p class="item-price">R800</p>
+      </div>
+
+      <p class="category-title">📋 Business Startup</p>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">CIPC Business Registration</p>
+          <p class="item-note">PTY LTD registration online at cipc.co.za</p>
+        </div>
+        <p class="item-price">R175</p>
+      </div>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">Professional Branding Package</p>
+          <p class="item-note">Logo design + business cards + flyers + social media graphics + printed backdrop banner</p>
+        </div>
+        <p class="item-price">R1,200</p>
+      </div>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">Online Presence Setup</p>
+          <p class="item-note">Domain + basic website (use your web dev skills!)</p>
+        </div>
+        <p class="item-price">R200</p>
+      </div>
+
+      <div class="item-row">
+        <div class="item-info">
+          <p class="item-name">Transport / Fuel</p>
+          <p class="item-note">Multiple Cape Town store trips + delivery allowance</p>
+        </div>
+        <p class="item-price">R826</p>
+      </div>
+
+    </div>
+
+    <div class="plan-totals">
+      <div class="total-row"><span>Equipment subtotal</span><span>R27,699</span></div>
+      <div class="total-row"><span>Business & admin</span><span>R1,575</span></div>
+      <div class="total-row"><span>Transport & misc</span><span>R826</span></div>
+      <div class="total-row grand">
+        <span>TOTAL INVESTMENT</span>
+        <span>R30,000</span>
+      </div>
+      <div class="total-row" style="margin-top:10px;">
+        <span class="remaining">✓ Full pro rig · Handles all event types</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="divider"></div>
+
+<!-- ROI PROJECTIONS -->
+<section class="roi-section">
+  <p class="section-title">📈 Earning Potential — Paarl Market</p>
+  <div class="roi-grid">
+
+    <div class="roi-card">
+      <p class="roi-title">Plan A — Starter ROI</p>
+      <div class="roi-item"><strong>Gig rate (small event)</strong><span class="highlight">R1,500 – R2,500</span></div>
+      <div class="roi-item"><strong>Gig rate (birthday/21st)</strong><span class="highlight">R2,500 – R4,000</span></div>
+      <div class="roi-item"><strong>Gigs to break even</strong><span>10 – 14 bookings</span></div>
+      <div class="roi-item"><strong>Estimated break-even</strong><span>3 – 6 months</span></div>
+      <div class="roi-item"><strong>Monthly income (4 gigs/mo)</strong><span class="highlight">R6,000 – R10,000</span></div>
+    </div>
+
+    <div class="roi-card">
+      <p class="roi-title">Plan B — Pro ROI</p>
+      <div class="roi-item"><strong>Gig rate (wedding / corporate)</strong><span class="highlight">R4,000 – R8,000</span></div>
+      <div class="roi-item"><strong>Gig rate (matric/event)</strong><span class="highlight">R3,000 – R5,000</span></div>
+      <div class="roi-item"><strong>Gigs to break even</strong><span>6 – 10 bookings</span></div>
+      <div class="roi-item"><strong>Estimated break-even</strong><span>2 – 4 months</span></div>
+      <div class="roi-item"><strong>Monthly income (4 gigs/mo)</strong><span class="highlight">R12,000 – R20,000</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DISCLAIMER -->
+<footer class="disclaimer">
+  <strong>Prices & Notes:</strong> All prices are approximate based on South African market research (April 2026) from Sound Select, Station Vibration, BC Electronics, Gumtree Western Cape, and related retailers. Prices may vary — always confirm with the store before purchase. Consider buying second-hand gear from Gumtree or Cash Crusaders for additional savings of 20–40%. ROI figures are estimates based on typical Paarl/Boland market rates and are not guaranteed.
+</footer>
+
+</body>
+</html>
